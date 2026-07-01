@@ -1,4 +1,6 @@
-const PizzaToppings = ({ pizzaToppings, setSelectedTopping }) => {
+import PizzaTopping from "./PizzaTopping";
+
+const PizzaToppings = ({ pizzaToppings, setSelectedTopping, addToCart }) => {
   const handleClick = (topping) => {
     setSelectedTopping(topping);
   };
@@ -8,14 +10,20 @@ const PizzaToppings = ({ pizzaToppings, setSelectedTopping }) => {
       <ul>
         {pizzaToppings.map((topping) => {
           return (
-            <li
-              key={topping.id}
-              onClick={() => {
-                handleClick(topping);
-              }}
-            >
-              {topping.name}
-            </li>
+            <div key={topping.id}>
+              <PizzaTopping
+                topping={topping}
+                setSelectedTopping={setSelectedTopping}
+                addToCart={addToCart}
+              />
+              <button
+                onClick={() => {
+                  handleClick(topping);
+                }}
+              >
+                See Details
+              </button>
+            </div>
           );
         })}
       </ul>
