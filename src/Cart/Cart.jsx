@@ -1,11 +1,9 @@
 import CartItem from "./CartItem";
+import { useCart } from "../Context/CartContext";
 
-const Cart = ({ cart, addToCart, reduceCartItemQuantity }) => {
-  const calculateTotal = () => {
-    return cart.reduce((acc, cur) => {
-      return acc + cur.quantity * cur.price;
-    }, 0);
-  };
+const Cart = () => {
+  //console.log(useCart());
+  const { cart, calculateTotal } = useCart();
 
   return (
     <div>
@@ -15,14 +13,7 @@ const Cart = ({ cart, addToCart, reduceCartItemQuantity }) => {
       ) : (
         <div>
           {cart.map((item) => {
-            return (
-              <CartItem
-                item={item}
-                key={item.id}
-                addToCart={addToCart}
-                reduceCartItemQuantity={reduceCartItemQuantity}
-              />
-            );
+            return <CartItem item={item} key={item.id} />;
           })}
           <div>
             <p>Total: {calculateTotal()} </p>

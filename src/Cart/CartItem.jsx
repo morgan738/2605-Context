@@ -1,4 +1,7 @@
-const CartItem = ({ item, addToCart, reduceCartItemQuantity }) => {
+import { useCart } from "../Context/CartContext";
+
+const CartItem = ({ item }) => {
+  const { reduceCartItemQuantity, addToCart } = useCart();
   return (
     <div>
       <h5>{item.name}</h5>
